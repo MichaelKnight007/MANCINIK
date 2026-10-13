@@ -1,0 +1,51 @@
+.project-section {
+    margin-bottom: 10px;
+}
+
+.project-content {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    padding: 10px 12px 14px 40px;
+
+    background: #fafafa;
+
+    border-left: 3px solid #d9d9d9;
+
+    margin-left: 10px;
+
+    border-radius: 6px;
+}
+
+.project-content label {
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+.project-content input,
+.project-content textarea {
+
+    width: 100%;
+
+    padding: 8px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+}
+
+.project-content button {
+
+    align-self: flex-start;
+
+    padding: 8px 14px;
+
+    cursor: pointer;
+}

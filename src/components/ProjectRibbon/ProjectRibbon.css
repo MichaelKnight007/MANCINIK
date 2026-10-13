@@ -1,0 +1,34 @@
+.project-ribbon {
+    height: 32px;
+    background: #0d233f;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    font-size: 13px;
+}
+
+.project-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pin {
+    cursor: pointer;
+    color: #ffd54f;
+}
+
+.pin:hover {
+    color: #ffeb3b;
+}
+
+.project-status {
+    display: flex;
+    align-items: center;
+}
+
+.status {
+    color: #4cd964;
+    font-weight: 600;
+}

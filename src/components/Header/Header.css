@@ -1,0 +1,25 @@
+.header {
+    height: 60px;
+    background: #18324f;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 20px;
+}
+
+.header-left {
+    font-weight: 600;
+}
+
+.header-center {
+    font-size: 14px;
+}
+
+.header-right {
+    display: flex;
+    gap: 16px;
+    font-size: 18px;
+    cursor: pointer;
+}

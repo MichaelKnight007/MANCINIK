@@ -1,0 +1,80 @@
+.workflow-item {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 12px 14px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+    border-radius: 8px;
+}
+
+.workflow-item:hover {
+
+    background: #294261;
+}
+
+.workflow-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.workflow-step {
+
+    width: 20px;
+
+    font-weight: 700;
+
+    color: #8fb7ff;
+
+    text-align: center;
+}
+
+.workflow-icon {
+
+    width: 22px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    color: #66b3ff;
+}
+
+.workflow-title {
+
+    font-size: 16px;
+
+    font-weight: 600;
+}
+
+.workflow-arrow {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    color: #8fa8c7;
+}
