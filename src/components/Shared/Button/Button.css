@@ -1,0 +1,30 @@
+.app-button {
+
+    padding: 10px 14px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #2f73d8;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.app-button:hover {
+
+    background: #4285f4;
+}
+
+.full-width {
+
+    width: 100%;
+}
