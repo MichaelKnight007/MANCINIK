@@ -1,5 +1,5 @@
-import type { LaunchPoint } from "./location";
+import type { LaunchPointInput } from "./locationInput";
 
 export interface ProjectState {
-  launchPoint: LaunchPoint;
+  launchPoint: LaunchPointInput;
 }

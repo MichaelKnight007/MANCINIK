@@ -11,16 +11,15 @@ type Props = {
 export default function ProjectProvider({
   children,
 }: Props) {
-  const [project, setProject] =
-    useState<ProjectState>({
-      launchPoint: {
-        latitude: 0,
-        longitude: 0,
-        elevation: 0,
-        coordinateSystem: "WGS84",
-        precisionMode: false,
-      },
-    });
+  const [project, setProject] = useState<ProjectState>({
+    launchPoint: {
+      latitude: "",
+      longitude: "",
+      elevation: "",
+      coordinateSystem: "WGS84",
+      precisionMode: false,
+    },
+  });
 
   return (
     <ProjectContext.Provider
