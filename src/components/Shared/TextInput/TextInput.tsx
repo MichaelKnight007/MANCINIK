@@ -10,6 +10,7 @@ export default function TextInput({
   id,
   ...props
 }: TextInputProps) {
+  
   return (
     <div className="text-input">
 
@@ -24,6 +25,8 @@ export default function TextInput({
         className="text-input-field"
         {...props}
       />
+
+      
 
     </div>
   );
