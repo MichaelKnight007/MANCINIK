@@ -1,70 +1,56 @@
-import { useState } from "react";
-import type { ChangeEvent } from "react";
-
-import type { LaunchPoint } from "../../../../types/location";
-
-import { Button, TextInput, NumberInput } from "../../../Shared";
-
-import "../../../../styles/section-content.css";
 import "./LaunchPointForm.css";
 
+import "../../../../styles/section-content.css";
+
+import {
+  Button,
+  TextInput,
+  NumberInput,
+} from "../../../Shared";
+
+import { useProject } from "../../../../context";
+
+import coordinateFilter from "../../../../input/filters/coordinateFilter";
+
 export default function LaunchPointForm() {
-  const [launchPoint, setLaunchPoint] = useState<LaunchPoint>({
-    latitude: "",
-    longitude: "",
-    elevation: "",
-    coordinateSystem: "WGS84",
-    precisionMode: false,
-  });
-
-  function handleLatitudeChange(
-    e: ChangeEvent<HTMLInputElement>
-  ) {
-    setLaunchPoint({
-      ...launchPoint,
-      latitude: e.target.value,
-    });
-  }
-
-  function handleLongitudeChange(
-    e: ChangeEvent<HTMLInputElement>
-  ) {
-    setLaunchPoint({
-      ...launchPoint,
-      longitude: e.target.value,
-    });
-  }
-
-  function handleElevationChange(
-    e: ChangeEvent<HTMLInputElement>
-  ) {
-    setLaunchPoint({
-      ...launchPoint,
-      elevation: e.target.value,
-    });
-  }
+  const { project, setProject } = useProject();
 
   return (
     <div className="section-content">
-
-      <h4 className="section-subtitle">
-        Koordinatlar
-      </h4>
+      <Button>
+        🗺 Haritadan Seç
+      </Button>
 
       <TextInput
         id="launch-latitude"
         label="Enlem"
         placeholder="Örn: 39.925018"
-        value={launchPoint.latitude}
-        onChange={handleLatitudeChange}
+        value={project.launchPoint.latitude}
+        onChange={(value) =>
+          setProject({
+            ...project,
+            launchPoint: {
+              ...project.launchPoint,
+              latitude: coordinateFilter(value),
+            },
+          })
+        }
       />
 
       <TextInput
         id="launch-longitude"
         label="Boylam"
         placeholder="Örn: 32.836956"
-        value={launchPoint.longitude}
-        onChange={handleLongitudeChange}
+        value={project.launchPoint.longitude}
+        onChange={(value) =>
+          setProject({
+            ...project,
+            launchPoint: {
+              ...project.launchPoint,
+              longitude: coordinateFilter(value),
+            },
+          })
+        }
       />
 
       <NumberInput
@@ -72,14 +58,17 @@ export default function LaunchPointForm() {
         label="Yükseklik"
         unit="m"
         placeholder="0"
-        value={launchPoint.elevation}
-        onChange={handleElevationChange}
+        value={project.launchPoint.elevation}
+        onChange={(value) =>
+          setProject({
+            ...project,
+            launchPoint: {
+              ...project.launchPoint,
+              elevation: coordinateFilter(value),
+            },
+          })
+        }
       />
-
-      <Button>
-        Haritadan Seç
-      </Button>
-
     </div>
   );
 }
