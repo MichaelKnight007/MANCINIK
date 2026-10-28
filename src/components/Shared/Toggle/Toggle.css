@@ -1,0 +1,19 @@
+.toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    cursor: pointer;
+}
+
+.toggle input {
+    cursor: pointer;
+}
+
+.toggle-label {
+    font-size: 14px;
+}
+
+.toggle-slider {
+    display: none;
+}

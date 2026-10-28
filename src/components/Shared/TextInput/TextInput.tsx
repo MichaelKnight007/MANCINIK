@@ -4,11 +4,11 @@ import "./TextInput.css";
 
 type TextInputProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
-  "value" | "onChange"
+  "onChange"
 > & {
   label?: string;
 
-  value?: string;
+  error?: string;
 
   onChange?: (value: string) => void;
 };
@@ -16,7 +16,7 @@ type TextInputProps = Omit<
 export default function TextInput({
   label,
   id,
-  value = "",
+  error,
   onChange,
   ...props
 }: TextInputProps) {
@@ -33,11 +33,18 @@ export default function TextInput({
 
       <input
         id={id}
-        className="text-input-field"
-        value={value}
+        className={`text-input-field ${
+          error ? "text-input-error" : ""
+        }`}
         onChange={(e) => onChange?.(e.target.value)}
         {...props}
       />
+
+      {error && (
+        <div className="text-input-error-message">
+          {error}
+        </div>
+      )}
     </div>
   );
 }

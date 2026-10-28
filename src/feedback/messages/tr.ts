@@ -1,19 +1,34 @@
-import { ValidationCode } from "../../validation";
+import { ValidationCode } from "../codes/ValidationCode";
 
-export const validationMessagesTR = {
+export const trValidationMessages: Record<ValidationCode, string> = {
+  // Common
 
-  [ValidationCode.NONE]: "",
+  [ValidationCode.OK]: "",
+
+  [ValidationCode.REQUIRED]:
+    "Bu alan zorunludur.",
+
+  // Character
 
   [ValidationCode.INVALID_CHARACTER]:
-    "Sadece rakam, nokta (.), virgül (,) ve eksi (-) kullanılabilir.",
+    "Sadece rakam, '.', ',' ve '-' karakterleri kullanılabilir.",
 
-  [ValidationCode.INVALID_NUMBER_FORMAT]:
-    "Girilen sayı biçimi geçersiz.",
+  // Number
 
-  [ValidationCode.INVALID_COORDINATE]:
-    "Koordinat değeri geçersiz.",
+  [ValidationCode.INVALID_NUMBER]:
+    "Geçerli bir sayı giriniz.",
 
   [ValidationCode.OUT_OF_RANGE]:
-    "Girilen değer izin verilen aralığın dışında.",
+    "Girilen değer izin verilen aralıkta değildir.",
 
+  // Coordinate
+
+  [ValidationCode.INVALID_COORDINATE_FORMAT]:
+    "Geçersiz koordinat formatı.",
+
+  [ValidationCode.MULTIPLE_DECIMAL_SEPARATOR]:
+    "Birden fazla ondalık ayırıcı kullanılamaz.",
+
+  [ValidationCode.INVALID_MINUS_POSITION]:
+    "Eksi işareti yalnızca başta kullanılabilir.",
 };

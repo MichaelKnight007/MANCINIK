@@ -4,13 +4,13 @@ import "./NumberInput.css";
 
 type NumberInputProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
-  "value" | "onChange"
+  "onChange"
 > & {
   label?: string;
 
   unit?: string;
 
-  value?: string;
+  error?: string;
 
   onChange?: (value: string) => void;
 };
@@ -19,7 +19,7 @@ export default function NumberInput({
   label,
   unit,
   id,
-  value = "",
+  error,
   onChange,
   ...props
 }: NumberInputProps) {
@@ -38,8 +38,9 @@ export default function NumberInput({
         <input
           id={id}
           type="number"
-          className="number-input-field"
-          value={value}
+          className={`number-input-field ${
+            error ? "number-input-error" : ""
+          }`}
           onChange={(e) => onChange?.(e.target.value)}
           {...props}
         />
@@ -50,6 +51,12 @@ export default function NumberInput({
           </span>
         )}
       </div>
+
+      {error && (
+        <div className="number-input-error-message">
+          {error}
+        </div>
+      )}
     </div>
   );
 }

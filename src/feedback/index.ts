@@ -1,1 +1,1 @@
-export * from "./messages/tr";
+export * from "./resolver/feedbackResolver";

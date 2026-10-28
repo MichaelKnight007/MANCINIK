@@ -1,6 +1,6 @@
 export type CoordinateSystem = "WGS84" | "UTM";
 
-export interface LaunchPointInput {
+export interface LocationInput {
   latitude: string;
   longitude: string;
   elevation: string;
@@ -8,3 +8,7 @@ export interface LaunchPointInput {
   coordinateSystem: CoordinateSystem;
   precisionMode: boolean;
 }
+
+export interface LaunchPointInput extends LocationInput {}
+
+export interface DropPointInput extends LocationInput {}

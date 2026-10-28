@@ -19,7 +19,16 @@ export default function ProjectProvider({
       coordinateSystem: "WGS84",
       precisionMode: false,
     },
+    dropPoint: {
+      latitude: "",
+     longitude: "",
+     elevation: "",
+     coordinateSystem: "WGS84",
+     precisionMode: false,
+},
   });
+
+  
 
   return (
     <ProjectContext.Provider
