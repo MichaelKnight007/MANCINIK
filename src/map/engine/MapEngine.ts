@@ -1,8 +1,12 @@
 import MapProviderFactory from "../providers/MapProviderFactory";
 import MapService from "../services/MapService";
 
+import MarkerManager from "./MarkerManager";
+
 export default class MapEngine {
   private readonly mapService: MapService;
+
+  private readonly markerManager: MarkerManager;
 
   constructor() {
     const provider =
@@ -10,6 +14,11 @@ export default class MapEngine {
 
     this.mapService =
       new MapService(provider);
+
+    this.markerManager =
+      new MarkerManager(
+        this.mapService
+      );
   }
 
   async initialize(
@@ -35,22 +44,32 @@ export default class MapEngine {
     );
   }
 
-  addMarker(
-    id: string,
+  setLaunchPoint(
     latitude: number,
     longitude: number
   ): void {
-    this.mapService.addMarker(
-      id,
+    this.markerManager.addLaunchPoint(
       latitude,
       longitude
     );
   }
 
-  removeMarker(
-    id: string
+  removeLaunchPoint(): void {
+    this.markerManager.removeLaunchPoint();
+  }
+
+  setDropPoint(
+    latitude: number,
+    longitude: number
   ): void {
-    this.mapService.removeMarker(id);
+    this.markerManager.addDropPoint(
+      latitude,
+      longitude
+    );
+  }
+
+  removeDropPoint(): void {
+    this.markerManager.removeDropPoint();
   }
 
   flyTo(

@@ -1,9 +1,13 @@
 import MapService from "../services/MapService";
 
 export default class MarkerManager {
+  private readonly mapService: MapService;
+
   constructor(
-    private readonly mapService: MapService
-  ) {}
+    mapService: MapService
+  ) {
+    this.mapService = mapService;
+  }
 
   addLaunchPoint(
     latitude: number,

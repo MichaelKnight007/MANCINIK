@@ -35,16 +35,12 @@ export default function MapCanvas() {
             latitude,
             longitude
           ) => {
-            console.log(
+
+            engine.setLaunchPoint(
               latitude,
               longitude
             );
 
-            engine.addMarker(
-              "launch-point",
-              latitude,
-              longitude
-            );
           }
         );
       });
