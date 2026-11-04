@@ -1,0 +1,85 @@
+import type { MapProvider } from "../providers/MapProvider";
+
+export default class MapService {
+  private readonly provider: MapProvider;
+
+  constructor(
+    provider: MapProvider
+  ) {
+    this.provider = provider;
+  }
+
+  async initialize(
+    container: HTMLElement
+  ): Promise<void> {
+    await this.provider.initialize(
+      container
+    );
+  }
+
+  destroy(): void {
+    this.provider.destroy();
+  }
+
+  setCenter(
+    latitude: number,
+    longitude: number
+  ): void {
+    this.provider.setCenter(
+      latitude,
+      longitude
+    );
+  }
+
+  setZoom(
+    zoom: number
+  ): void {
+    this.provider.setZoom(zoom);
+  }
+
+  flyTo(
+    latitude: number,
+    longitude: number
+  ): void {
+    this.provider.flyTo(
+      latitude,
+      longitude
+    );
+  }
+
+  async pickLocation(): Promise<{
+    latitude: number;
+    longitude: number;
+  }> {
+    return this.provider.pickLocation();
+  }
+
+  addMarker(
+    id: string,
+    latitude: number,
+    longitude: number
+  ): void {
+    this.provider.addMarker(
+      id,
+      latitude,
+      longitude
+    );
+  }
+
+  removeMarker(
+    id: string
+  ): void {
+    this.provider.removeMarker(id);
+  }
+
+  onMapClick(
+    callback: (
+      latitude: number,
+      longitude: number
+    ) => void
+  ): void {
+    this.provider.onMapClick(
+      callback
+    );
+  }
+}
