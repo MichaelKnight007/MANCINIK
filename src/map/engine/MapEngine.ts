@@ -1,12 +1,18 @@
 import MapProviderFactory from "../providers/MapProviderFactory";
 import MapService from "../services/MapService";
 
-import MarkerManager from "./MarkerManager";
+import BaseMapManager from "./BaseMapManager";
+import FeatureManager from "./FeatureManager";
+import InteractionManager from "./InteractionManager";
 
 export default class MapEngine {
   private readonly mapService: MapService;
 
-  private readonly markerManager: MarkerManager;
+  private readonly baseMapManager: BaseMapManager;
+
+  private readonly featureManager: FeatureManager;
+
+  private readonly interactionManager: InteractionManager;
 
   constructor() {
     const provider =
@@ -15,9 +21,20 @@ export default class MapEngine {
     this.mapService =
       new MapService(provider);
 
-    this.markerManager =
-      new MarkerManager(
+    this.baseMapManager =
+      new BaseMapManager(
         this.mapService
+      );
+
+    this.featureManager =
+      new FeatureManager(
+        this.mapService
+      );
+
+    this.interactionManager =
+      new InteractionManager(
+        this.mapService,
+        this.featureManager
       );
   }
 
@@ -27,59 +44,12 @@ export default class MapEngine {
     await this.mapService.initialize(
       container
     );
+
+    this.interactionManager.initialize();
   }
 
   destroy(): void {
     this.mapService.destroy();
-  }
-
-  onMapClick(
-    callback: (
-      latitude: number,
-      longitude: number
-    ) => void
-  ): void {
-    this.mapService.onMapClick(
-      callback
-    );
-  }
-
-  setLaunchPoint(
-    latitude: number,
-    longitude: number
-  ): void {
-    this.markerManager.addLaunchPoint(
-      latitude,
-      longitude
-    );
-  }
-
-  removeLaunchPoint(): void {
-    this.markerManager.removeLaunchPoint();
-  }
-
-  setDropPoint(
-    latitude: number,
-    longitude: number
-  ): void {
-    this.markerManager.addDropPoint(
-      latitude,
-      longitude
-    );
-  }
-
-  removeDropPoint(): void {
-    this.markerManager.removeDropPoint();
-  }
-
-  flyTo(
-    latitude: number,
-    longitude: number
-  ): void {
-    this.mapService.flyTo(
-      latitude,
-      longitude
-    );
   }
 
   setCenter(
@@ -98,5 +68,60 @@ export default class MapEngine {
     this.mapService.setZoom(
       zoom
     );
+  }
+
+  flyTo(
+    latitude: number,
+    longitude: number
+  ): void {
+    this.mapService.flyTo(
+      latitude,
+      longitude
+    );
+  }
+
+  setBaseMap(
+    styleId: string
+  ): void {
+    this.baseMapManager.setBaseMap(
+      styleId
+    );
+  }
+
+  getAvailableBaseMaps() {
+    return this.baseMapManager
+      .getAvailableBaseMaps();
+  }
+
+  setLaunchPoint(
+    latitude: number,
+    longitude: number
+  ): void {
+    this.featureManager
+      .setLaunchPoint(
+        latitude,
+        longitude
+      );
+  }
+
+  clearLaunchPoint(): void {
+    this.featureManager
+      .clearLaunchPoint();
+  }
+
+  setDropPoint(
+    latitude: number,
+    longitude: number
+  ): void {
+    this.featureManager
+      .setDropPoint(
+        latitude,
+        longitude
+      );
+  }
+
+  clearDropPoint(): void {
+    this.featureManager
+      .clearDropPoint();
   }
 }
