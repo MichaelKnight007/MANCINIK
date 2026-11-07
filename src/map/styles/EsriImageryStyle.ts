@@ -1,4 +1,4 @@
-import type { MapStyle } from "./MapStyle";
+import type { MapStyle } from "./Style";
 
 export default class EsriWorldImageryStyle
   implements MapStyle

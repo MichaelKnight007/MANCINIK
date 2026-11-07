@@ -28,22 +28,7 @@ export default function MapCanvas() {
     void engine
       .initialize(
         containerRef.current
-      )
-      .then(() => {
-        engine.onMapClick(
-          (
-            latitude,
-            longitude
-          ) => {
-
-            engine.setLaunchPoint(
-              latitude,
-              longitude
-            );
-
-          }
-        );
-      });
+      );
 
     return () => {
       engine.destroy();

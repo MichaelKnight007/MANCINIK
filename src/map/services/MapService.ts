@@ -34,7 +34,9 @@ export default class MapService {
   setZoom(
     zoom: number
   ): void {
-    this.provider.setZoom(zoom);
+    this.provider.setZoom(
+      zoom
+    );
   }
 
   flyTo(
@@ -69,7 +71,9 @@ export default class MapService {
   removeMarker(
     id: string
   ): void {
-    this.provider.removeMarker(id);
+    this.provider.removeMarker(
+      id
+    );
   }
 
   onMapClick(
@@ -81,5 +85,24 @@ export default class MapService {
     this.provider.onMapClick(
       callback
     );
+  }
+
+  setStyle(
+    styleId: string
+  ): void {
+    this.provider.setStyle(
+      styleId
+    );
+  }
+
+  getCurrentStyle(): string {
+    return this.provider.getCurrentStyle();
+  }
+
+  getAvailableStyles(): {
+    id: string;
+    name: string;
+  }[] {
+    return this.provider.getAvailableStyles();
   }
 }

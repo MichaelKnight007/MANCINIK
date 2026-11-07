@@ -1,9 +1,9 @@
-export type { MapStyle } from "./MapStyle";
+export type { MapStyle } from "./Style";
 
-export { default as StyleProvider } from "./StyleProvider";
+export { default as StyleProvider } from "./StyleRegistry";
 
 export { default as OpenStreetMapStyle } from "./OpenStreetMapStyle";
 
-export { default as EsriWorldImageryStyle } from "./EsriWorldImageryStyle";
+export { default as EsriWorldImageryStyle } from "./EsriImageryStyle";
 
 export { default as HybridStyle } from "./HybridStyle";

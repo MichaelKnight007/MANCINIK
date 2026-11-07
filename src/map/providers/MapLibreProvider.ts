@@ -4,13 +4,12 @@ import {
   setWorkerUrl,
 } from "maplibre-gl";
 
-import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+import workerUrl from
+  "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 
 import type { MapProvider } from "./MapProvider";
 
-import {
-  StyleProvider,
-} from "../styles";
+import StyleRegistry from "../styles/StyleRegistry";
 
 setWorkerUrl(workerUrl);
 
@@ -19,11 +18,11 @@ export default class MapLibreProvider
 {
   private map: MapLibreMap | null = null;
 
+  private readonly styleRegistry =
+    new StyleRegistry();
+
   private readonly markers =
     new Map<string, Marker>();
-
-  private readonly styleProvider =
-    new StyleProvider();
 
   private clickCallback:
     | ((
@@ -35,38 +34,55 @@ export default class MapLibreProvider
   async initialize(
     container: HTMLElement
   ): Promise<void> {
+
     if (this.map) {
       return;
     }
 
-    this.map = new MapLibreMap({
-      container,
+    this.map =
+      new MapLibreMap({
 
-      style: this.styleProvider
-        .getCurrentStyle()
-        .getStyle(),
+        container,
 
-      center: [35, 39],
+        style:
+          this.styleRegistry
+            .getCurrentStyle()
+            .getStyle(),
 
-      zoom: 6,
-    });
+        center: [35,39],
+
+        zoom: 6
+
+      });
+
+    this.map.on(
+      "load",
+      () => {
+
+        this.restoreMarkers();
+
+      }
+    );
 
     this.map.on(
       "click",
       (event) => {
-        if (!this.clickCallback) {
-          return;
-        }
 
-        this.clickCallback(
+        this.clickCallback?.(
+
           event.lngLat.lat,
+
           event.lngLat.lng
+
         );
+
       }
     );
+
   }
 
   destroy(): void {
+
     if (!this.map) {
       return;
     }
@@ -77,10 +93,105 @@ export default class MapLibreProvider
 
     this.markers.clear();
 
-    this.clickCallback = null;
   }
 
-  setCenter(
+  addMarker(
+
+    id: string,
+
+    latitude: number,
+
+    longitude: number
+
+  ): void {
+
+    if (!this.map) {
+      return;
+    }
+
+    this.removeMarker(id);
+
+    const marker =
+      new Marker()
+
+        .setLngLat([
+          longitude,
+          latitude,
+        ])
+
+        .addTo(this.map);
+
+    this.markers.set(
+      id,
+      marker
+    );
+
+  }
+
+  removeMarker(
+    id: string
+  ): void {
+
+    const marker =
+      this.markers.get(id);
+
+    if (!marker) {
+      return;
+    }
+
+    marker.remove();
+
+    this.markers.delete(id);
+
+  }
+
+  private restoreMarkers(): void {
+
+  if (!this.map) {
+    return;
+  }
+
+  const markerStates =
+    [...this.markers.entries()]
+      .map(
+        ([id, marker]) => ({
+          id,
+          lngLat:
+            marker.getLngLat(),
+        })
+      );
+
+  this.markers.forEach(
+    marker => marker.remove()
+  );
+
+  this.markers.clear();
+
+  markerStates.forEach(
+    ({
+      id,
+      lngLat,
+    }) => {
+
+      const marker =
+        new Marker()
+          .setLngLat(
+            lngLat
+          )
+          .addTo(
+            this.map!
+          );
+
+      this.markers.set(
+        id,
+        marker
+      );
+
+    }
+  );
+
+}
+    setCenter(
     latitude: number,
     longitude: number
   ): void {
@@ -93,7 +204,9 @@ export default class MapLibreProvider
   setZoom(
     zoom: number
   ): void {
-    this.map?.setZoom(zoom);
+    this.map?.setZoom(
+      zoom
+    );
   }
 
   flyTo(
@@ -112,48 +225,27 @@ export default class MapLibreProvider
     latitude: number;
     longitude: number;
   }> {
-    throw new Error(
-      "pickLocation() henüz uygulanmadı."
+    return new Promise(
+      (resolve) => {
+
+        const callback = (
+          latitude: number,
+          longitude: number
+        ) => {
+
+          resolve({
+            latitude,
+            longitude,
+          });
+
+          this.clickCallback = null;
+        };
+
+        this.clickCallback =
+          callback;
+
+      }
     );
-  }
-
-  addMarker(
-    id: string,
-    latitude: number,
-    longitude: number
-  ): void {
-    if (!this.map) {
-      return;
-    }
-
-    this.removeMarker(id);
-
-    const marker = new Marker()
-      .setLngLat([
-        longitude,
-        latitude,
-      ])
-      .addTo(this.map);
-
-    this.markers.set(
-      id,
-      marker
-    );
-  }
-
-  removeMarker(
-    id: string
-  ): void {
-    const marker =
-      this.markers.get(id);
-
-    if (!marker) {
-      return;
-    }
-
-    marker.remove();
-
-    this.markers.delete(id);
   }
 
   onMapClick(
@@ -162,6 +254,99 @@ export default class MapLibreProvider
       longitude: number
     ) => void
   ): void {
-    this.clickCallback = callback;
+    this.clickCallback =
+      callback;
   }
+
+  setStyle(
+    styleId: string
+  ): void {
+
+    if (!this.map) {
+      return;
+    }
+
+    const markerStates =
+      [...this.markers.entries()]
+        .map(
+          ([id, marker]) => ({
+            id,
+            lngLat:
+              marker.getLngLat(),
+          })
+        );
+
+    this.styleRegistry
+      .setCurrentStyle(
+        styleId
+      );
+
+    this.map.setStyle(
+      this.styleRegistry
+        .getCurrentStyle()
+        .getStyle()
+    );
+
+    this.map.once(
+      "style.load",
+      () => {
+
+        this.markers.forEach(
+          marker => marker.remove()
+        );
+
+        this.markers.clear();
+
+        markerStates.forEach(
+          ({
+            id,
+            lngLat,
+          }) => {
+
+            const marker =
+              new Marker()
+                .setLngLat(
+                  lngLat
+                )
+                .addTo(
+                  this.map!
+                );
+
+            this.markers.set(
+              id,
+              marker
+            );
+
+          }
+        );
+
+      }
+    );
+
+  }
+
+  getCurrentStyle(): string {
+
+    return this.styleRegistry
+      .getCurrentStyle()
+      .id;
+
+  }
+
+  getAvailableStyles(): {
+    id: string;
+    name: string;
+  }[] {
+
+    return this.styleRegistry
+      .getAvailableStyles()
+      .map(
+        style => ({
+          id: style.id,
+          name: style.name,
+        })
+      );
+
+  }
+
 }

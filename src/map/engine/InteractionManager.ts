@@ -17,8 +17,8 @@ export default class InteractionManager {
   initialize(): void {
     this.mapService.onMapClick(
       (
-        latitude,
-        longitude
+        latitude: number,
+        longitude: number
       ) => {
         this.featureManager.setLaunchPoint(
           latitude,
@@ -26,5 +26,10 @@ export default class InteractionManager {
         );
       }
     );
+  }
+
+  destroy(): void {
+    // Şimdilik boş.
+    // İleride event listener'lar burada kaldırılacak.
   }
 }

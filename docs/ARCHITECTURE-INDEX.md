@@ -216,3 +216,15 @@ Bu projede yapay zekâ aşağıdaki kurallara uymalıdır.
 - Kod değişikliklerinde her zaman tam dosya içeriği vermelidir.
 - Klasör ve dosya isimlendirmesinde proje standartlarına uymalıdır.
 - Büyük mimari değişiklikler önermeden önce gerekçesini açıklamalıdır.
+
+
+
+3. Harita Mimarisi (Baseline v1.0)
+    a. Klasör yapısı
+    b. Katman mimarisi (Base / Overlay)
+    c. Provider katmanı
+    d. Service katmanı
+    e. Engine katmanı
+    f. Style Registry
+    g. MapEngine sorumlulukları
+    h. Genişletme kuralları (yeni sağlayıcı, yeni katman, yeni stil nasıl eklenir)

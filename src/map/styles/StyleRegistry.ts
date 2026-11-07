@@ -1,17 +1,18 @@
-import type { MapStyle } from "./MapStyle";
+import type { MapStyle } from "./Style";
 
 import OpenStreetMapStyle from "./OpenStreetMapStyle";
-import EsriWorldImageryStyle from "./EsriWorldImageryStyle";
+import EsriWorldImageryStyle from "./EsriImageryStyle";
 import HybridStyle from "./HybridStyle";
+import EsriImageryStyle from "./EsriImageryStyle";
 
-export default class StyleProvider {
+export default class StyleRegistry {
   private readonly styles = new Map<string, MapStyle>();
 
   private currentStyleId = "osm";
 
   constructor() {
     this.register(new OpenStreetMapStyle());
-    this.register(new EsriWorldImageryStyle());
+    this.register(new EsriImageryStyle());
     this.register(new HybridStyle());
   }
 
