@@ -1,7 +1,16 @@
 import MapService from "../services/MapService";
 
+type MapPoint = {
+  latitude: number;
+  longitude: number;
+};
+
 export default class FeatureManager {
   private readonly mapService: MapService;
+
+  private launchPoint: MapPoint | null = null;
+
+  private dropPoint: MapPoint | null = null;
 
   constructor(
     mapService: MapService
@@ -13,6 +22,11 @@ export default class FeatureManager {
     latitude: number,
     longitude: number
   ): void {
+    this.launchPoint = {
+      latitude,
+      longitude,
+    };
+
     this.mapService.addMarker(
       "launch-point",
       latitude,
@@ -20,7 +34,13 @@ export default class FeatureManager {
     );
   }
 
+  getLaunchPoint(): MapPoint | null {
+    return this.launchPoint;
+  }
+
   clearLaunchPoint(): void {
+    this.launchPoint = null;
+
     this.mapService.removeMarker(
       "launch-point"
     );
@@ -30,6 +50,11 @@ export default class FeatureManager {
     latitude: number,
     longitude: number
   ): void {
+    this.dropPoint = {
+      latitude,
+      longitude,
+    };
+
     this.mapService.addMarker(
       "drop-point",
       latitude,
@@ -37,7 +62,13 @@ export default class FeatureManager {
     );
   }
 
+  getDropPoint(): MapPoint | null {
+    return this.dropPoint;
+  }
+
   clearDropPoint(): void {
+    this.dropPoint = null;
+
     this.mapService.removeMarker(
       "drop-point"
     );
@@ -45,7 +76,6 @@ export default class FeatureManager {
 
   clearAll(): void {
     this.clearLaunchPoint();
-
     this.clearDropPoint();
   }
 }
