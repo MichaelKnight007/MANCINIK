@@ -2,8 +2,12 @@ import MapProviderFactory from "../providers/MapProviderFactory";
 import MapService from "../services/MapService";
 
 import BaseMapManager from "./BaseMapManager";
-import FeatureManager from "./FeatureManager";
-import InteractionManager from "./InteractionManager";
+import FeatureManager, {
+  type MapPoint,
+} from "./FeatureManager";
+import InteractionManager, {
+  PointSelectionMode,
+} from "./InteractionManager";
 
 export default class MapEngine {
   private readonly mapService: MapService;
@@ -97,31 +101,75 @@ export default class MapEngine {
     latitude: number,
     longitude: number
   ): void {
-    this.featureManager
-      .setLaunchPoint(
-        latitude,
-        longitude
-      );
+    this.featureManager.setLaunchPoint(
+      latitude,
+      longitude
+    );
+  }
+
+  getLaunchPoint(): MapPoint | null {
+    return this.featureManager.getLaunchPoint();
   }
 
   clearLaunchPoint(): void {
-    this.featureManager
-      .clearLaunchPoint();
+    this.featureManager.clearLaunchPoint();
   }
 
   setDropPoint(
     latitude: number,
     longitude: number
   ): void {
-    this.featureManager
-      .setDropPoint(
-        latitude,
-        longitude
-      );
+    this.featureManager.setDropPoint(
+      latitude,
+      longitude
+    );
+  }
+
+  getDropPoint(): MapPoint | null {
+    return this.featureManager.getDropPoint();
   }
 
   clearDropPoint(): void {
-    this.featureManager
-      .clearDropPoint();
+    this.featureManager.clearDropPoint();
+  }
+
+  clearAllPoints(): void {
+    this.featureManager.clearAll();
+  }
+
+  startLaunchPointSelection(): void {
+    this.interactionManager.setSelectionMode(
+      PointSelectionMode.Launch
+    );
+  }
+
+  startTargetPointSelection(): void {
+    this.interactionManager.setSelectionMode(
+      PointSelectionMode.Target
+    );
+  }
+
+  cancelPointSelection(): void {
+    this.interactionManager.clearSelectionMode();
+  }
+
+  onLaunchPointChanged(
+    listener: (
+      point: MapPoint | null
+    ) => void
+  ): () => void {
+    return this.featureManager.onLaunchPointChanged(
+      listener
+    );
+  }
+
+  onDropPointChanged(
+    listener: (
+      point: MapPoint | null
+    ) => void
+  ): () => void {
+    return this.featureManager.onDropPointChanged(
+      listener
+    );
   }
 }

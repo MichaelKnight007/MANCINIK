@@ -14,12 +14,25 @@ export interface MapConfig {
   };
 
   defaultZoom: number;
+
+  minZoom: number;
+
+  maxZoom: number;
+
+  pitch: number;
+
+  bearing: number;
+
+  worldCopies: boolean;
+
+  hash: boolean;
 }
 
 export const mapConfig: MapConfig = {
   provider: "maplibre",
 
-  style: "https://demotiles.maplibre.org/style.json",
+  style:
+    "https://tiles.openfreemap.org/styles/liberty",
 
   defaultCenter: {
     latitude: 39,
@@ -27,4 +40,16 @@ export const mapConfig: MapConfig = {
   },
 
   defaultZoom: 6,
+
+  minZoom: 2,
+
+  maxZoom: 20,
+
+  pitch: 0,
+
+  bearing: 0,
+
+  worldCopies: false,
+
+  hash: false,
 };

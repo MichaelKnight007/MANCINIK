@@ -1,13 +1,17 @@
-import type { MapStyle } from "./Style";
+import type {
+  MapStyle,
+} from "./Style";
 
-export default class EsriWorldImageryStyle
+export default class EsriImageryStyle
   implements MapStyle
 {
-  readonly id = "esri-imagery";
+  readonly id =
+    "bright";
 
-  readonly name = "Esri World Imagery";
+  readonly name =
+    "Bright";
 
   getStyle(): string {
-    return "https://demotiles.maplibre.org/style.json";
+    return "https://tiles.openfreemap.org/styles/bright";
   }
 }

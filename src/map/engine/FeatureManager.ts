@@ -1,9 +1,14 @@
 import MapService from "../services/MapService";
+import type { MarkerType } from "../providers/MapProvider";
 
-type MapPoint = {
+export type MapPoint = {
   latitude: number;
   longitude: number;
 };
+
+type PointListener = (
+  point: MapPoint | null
+) => void;
 
 export default class FeatureManager {
   private readonly mapService: MapService;
@@ -12,10 +17,62 @@ export default class FeatureManager {
 
   private dropPoint: MapPoint | null = null;
 
+  private launchListeners =
+    new Set<PointListener>();
+
+  private dropListeners =
+    new Set<PointListener>();
+
   constructor(
     mapService: MapService
   ) {
     this.mapService = mapService;
+  }
+
+  private notifyLaunch(): void {
+    this.launchListeners.forEach(
+      listener =>
+        listener(
+          this.launchPoint
+        )
+    );
+  }
+
+  private notifyDrop(): void {
+    this.dropListeners.forEach(
+      listener =>
+        listener(
+          this.dropPoint
+        )
+    );
+  }
+
+  onLaunchPointChanged(
+    listener: PointListener
+  ): () => void {
+    this.launchListeners.add(
+      listener
+    );
+
+    return () => {
+      this.launchListeners.delete(
+        listener
+      );
+    };
+  }
+
+  onDropPointChanged(
+    listener: PointListener
+  ): () => void {
+    this.dropListeners.add(
+      listener
+    );
+
+    return () => {
+      this.dropListeners.delete(
+        listener
+      );
+    };
   }
 
   setLaunchPoint(
@@ -30,8 +87,20 @@ export default class FeatureManager {
     this.mapService.addMarker(
       "launch-point",
       latitude,
+      longitude,
+      "launch" satisfies MarkerType
+    );
+
+    this.mapService.flyTo(
+      latitude,
       longitude
     );
+
+    this.mapService.setZoom(
+      18
+    );
+
+    this.notifyLaunch();
   }
 
   getLaunchPoint(): MapPoint | null {
@@ -44,6 +113,8 @@ export default class FeatureManager {
     this.mapService.removeMarker(
       "launch-point"
     );
+
+    this.notifyLaunch();
   }
 
   setDropPoint(
@@ -58,8 +129,20 @@ export default class FeatureManager {
     this.mapService.addMarker(
       "drop-point",
       latitude,
+      longitude,
+      "target" satisfies MarkerType
+    );
+
+    this.mapService.flyTo(
+      latitude,
       longitude
     );
+
+    this.mapService.setZoom(
+      18
+    );
+
+    this.notifyDrop();
   }
 
   getDropPoint(): MapPoint | null {
@@ -72,6 +155,8 @@ export default class FeatureManager {
     this.mapService.removeMarker(
       "drop-point"
     );
+
+    this.notifyDrop();
   }
 
   clearAll(): void {

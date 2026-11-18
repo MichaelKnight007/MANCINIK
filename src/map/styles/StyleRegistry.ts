@@ -1,9 +1,8 @@
 import type { MapStyle } from "./Style";
 
 import OpenStreetMapStyle from "./OpenStreetMapStyle";
-import EsriWorldImageryStyle from "./EsriImageryStyle";
-import HybridStyle from "./HybridStyle";
 import EsriImageryStyle from "./EsriImageryStyle";
+import HybridStyle from "./HybridStyle";
 
 export default class StyleRegistry {
   private readonly styles = new Map<string, MapStyle>();
@@ -11,15 +10,26 @@ export default class StyleRegistry {
   private currentStyleId = "osm";
 
   constructor() {
-    this.register(new OpenStreetMapStyle());
-    this.register(new EsriImageryStyle());
-    this.register(new HybridStyle());
+    this.register(
+      new OpenStreetMapStyle()
+    );
+
+    this.register(
+      new EsriImageryStyle()
+    );
+
+    this.register(
+      new HybridStyle()
+    );
   }
 
   register(
     style: MapStyle
   ): void {
-    this.styles.set(style.id, style);
+    this.styles.set(
+      style.id,
+      style
+    );
   }
 
   getCurrentStyle(): MapStyle {
@@ -37,10 +47,13 @@ export default class StyleRegistry {
       );
     }
 
-    this.currentStyleId = styleId;
+    this.currentStyleId =
+      styleId;
   }
 
   getAvailableStyles(): MapStyle[] {
-    return [...this.styles.values()];
+    return [
+      ...this.styles.values(),
+    ];
   }
 }

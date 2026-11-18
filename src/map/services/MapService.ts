@@ -1,4 +1,7 @@
-import type { MapProvider } from "../providers/MapProvider";
+import type {
+  MapProvider,
+  MarkerType,
+} from "../providers/MapProvider";
 
 export default class MapService {
   private readonly provider: MapProvider;
@@ -59,12 +62,14 @@ export default class MapService {
   addMarker(
     id: string,
     latitude: number,
-    longitude: number
+    longitude: number,
+    type: MarkerType = "default"
   ): void {
     this.provider.addMarker(
       id,
       latitude,
-      longitude
+      longitude,
+      type
     );
   }
 

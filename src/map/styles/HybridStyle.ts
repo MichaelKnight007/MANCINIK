@@ -1,13 +1,17 @@
-import type { MapStyle } from "./Style";
+import type {
+  MapStyle,
+} from "./Style";
 
 export default class HybridStyle
   implements MapStyle
 {
-  readonly id = "hybrid";
+  readonly id =
+    "dark";
 
-  readonly name = "Hybrid";
+  readonly name =
+    "Dark";
 
   getStyle(): string {
-    return "https://demotiles.maplibre.org/style.json";
+    return "https://tiles.openfreemap.org/styles/dark";
   }
 }

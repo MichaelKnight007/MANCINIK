@@ -6,13 +6,19 @@ import {
 import "./MapCanvas.css";
 
 import MapEngine from "../../../map/engine/MapEngine";
+import {
+  useMapContext,
+} from "../../../context/MapContext";
 
 export default function MapCanvas() {
   const containerRef =
     useRef<HTMLDivElement>(null);
 
-  const engineRef =
-    useRef<MapEngine | null>(null);
+  const {
+    setEngine,
+    setReady,
+  } =
+    useMapContext();
 
   useEffect(() => {
     if (!containerRef.current) {
@@ -22,21 +28,27 @@ export default function MapCanvas() {
     const engine =
       new MapEngine();
 
-    engineRef.current =
-      engine;
-
-    void engine
-      .initialize(
-        containerRef.current
+    void (async () => {
+      await engine.initialize(
+        containerRef.current!
       );
+
+      setEngine(engine);
+
+      setReady(true);
+    })();
 
     return () => {
       engine.destroy();
 
-      engineRef.current =
-        null;
+      setEngine(null);
+
+      setReady(false);
     };
-  }, []);
+  }, [
+    setEngine,
+    setReady,
+  ]);
 
   return (
     <div

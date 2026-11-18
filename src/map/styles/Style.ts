@@ -3,5 +3,8 @@ export interface MapStyle {
 
   readonly name: string;
 
+  /**
+   * MapLibre Style URL
+   */
   getStyle(): string;
 }

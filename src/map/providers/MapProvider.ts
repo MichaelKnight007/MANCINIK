@@ -1,3 +1,7 @@
+export type MarkerType =
+  | "default"
+  | "launch"
+  | "target";
 
 export interface MapProvider {
   // Haritayı başlatır
@@ -31,11 +35,12 @@ export interface MapProvider {
     longitude: number;
   }>;
 
-  // Feature işlemleri
+  // Marker işlemleri
   addMarker(
     id: string,
     latitude: number,
-    longitude: number
+    longitude: number,
+    type?: MarkerType
   ): void;
 
   removeMarker(
